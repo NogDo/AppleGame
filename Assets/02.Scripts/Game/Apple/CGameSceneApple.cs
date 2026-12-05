@@ -1,3 +1,5 @@
+using MoreMountains.Feedbacks;
+using MoreMountains.Tools;
 using TMPro;
 using UnityEngine;
 
@@ -5,8 +7,15 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
 {
     #region private 변수
 
+    [Header("연출 관련")]
+    [SerializeField] private MMF_Player mmfPop;
+
     private TextMeshPro _tmpNumber;
     private SpriteRenderer _spriteRenderer;
+    private Rigidbody2D _rigidbody2D;
+
+    private Vector2 _v2OriginPos;
+    private Vector2 _v2OriginSize;
 
     #endregion
 
@@ -17,6 +26,12 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
     /// </summary>
     /// <value></value>
     public int Number { get; private set; }
+
+    /// <summary>
+    /// Pop 연출 진행 여부
+    /// </summary>
+    /// <value></value>
+    public bool IsPopped { get; private set; }
 
     #endregion
 
@@ -31,6 +46,9 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
     {
         transform.localPosition = position;
         transform.localScale = new Vector3(size.x, size.x, size.x);
+
+        _v2OriginPos = position;
+        _v2OriginSize = size;
     }
 
     /// <summary>
@@ -40,6 +58,29 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
     {
         _tmpNumber = GetComponentInChildren<TextMeshPro>(true);
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _rigidbody2D = GetComponent<Rigidbody2D>();
+    }
+
+    /// <summary>
+    /// 연출로 변경했던 값 초기화
+    /// </summary>
+    public void ResetState()
+    {
+        // 진행중이던 연출 효과 중지
+        mmfPop.StopFeedbacks();
+
+        // 리지드바디 중력 영향 안받는 Body로 변경 및 속도 제거
+        _rigidbody2D.bodyType = RigidbodyType2D.Kinematic;
+        _rigidbody2D.linearVelocity = Vector2.zero;
+        _rigidbody2D.angularVelocity = 0.0f;
+
+        // 회전, 위치, 크기값 초기화
+        transform.localRotation = Quaternion.identity;
+        transform.localPosition = _v2OriginPos;
+        transform.localScale = new Vector3(_v2OriginSize.x, _v2OriginSize.x, _v2OriginSize.x);
+
+        // 연출 진행 여부 초기화
+        IsPopped = false;
     }
 
     /// <summary>
@@ -54,5 +95,19 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
         }
 
         _spriteRenderer.sharedMaterial = mat;
+    }
+
+    /// <summary>
+    /// Pop 연출 실행
+    /// </summary>
+    public void Pop()
+    {
+        // 연출 진행
+        IsPopped = true;
+
+        // 물리 실행
+        _rigidbody2D.bodyType = RigidbodyType2D.Dynamic;
+
+        mmfPop.PlayFeedbacks();
     }
 }

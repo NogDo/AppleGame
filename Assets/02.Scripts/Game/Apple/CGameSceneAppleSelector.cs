@@ -83,9 +83,9 @@ public class CGameSceneAppleSelector : MonoBehaviour
             // 영역 안에 있는지 판단
             if (dragArea.Contains(arrApple[i].transform.localPosition))
             {
-                // TODO : 연출을 추가했을때는 사과가 Active를 유지한 상태로 연출을 진행하고 나중에 Active가 비활성화됨, 따라서 이미 제거한 사과인지 추가 검증 필요
-                // 활성화된 사과인지 판단
-                if (arrApple[i].gameObject.activeSelf)
+                // 연출이 진행된 사과인지 판단
+                // 연출이 진행됐다면, 이미 점수를 얻은 사과기때문에 실행 X
+                if (arrApple[i].IsPopped == false)
                 {
                     sum += arrApple[i].Number;
                     _listSelectedApple.Add(arrApple[i]);
@@ -93,15 +93,18 @@ public class CGameSceneAppleSelector : MonoBehaviour
             }
         }
 
-        // 목표 숫자라면 비활성화
+        // 목표 숫자라면 연출 활성화
         if (sum == GameRule.TargetNumber)
         {
             for (int i = 0; i < _listSelectedApple.Count; i++)
             {
-                _listSelectedApple[i].gameObject.SetActive(false);
+                _listSelectedApple[i].Pop();
             }
 
             gameSceneManager.AddScore(_listSelectedApple.Count);
+
+            // Material을 일반으로 돌릴필요 없어서 return.
+            return;
         }
 
         // Material을 일반으로 되돌리기

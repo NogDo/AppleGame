@@ -125,6 +125,7 @@ public class CGameSceneAppleCreator : MonoBehaviour
         // 사과에 번호 할당
         for (int i = 0; i < _nArrNumber.Length; i++)
         {
+            _arrApplePool[i].ResetState();
             _arrApplePool[i].Numbering(_nArrNumber[i]);
             _arrApplePool[i].gameObject.SetActive(true);
         }
