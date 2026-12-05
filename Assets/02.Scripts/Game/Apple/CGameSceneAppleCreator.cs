@@ -69,7 +69,7 @@ public class CGameSceneAppleCreator : MonoBehaviour
         // 사과 풀 생성
         _arrApplePool = new CGameSceneApple[GameRule.GameSceneAppleCount];
 
-        for (int i = 0; i < GameRule.MainSceneAppleCount; i++)
+        for (int i = 0; i < GameRule.GameSceneAppleCount; i++)
         {
             CGameSceneApple apple = Instantiate(applePrefab, tfAppleParent);
             apple.Init();
