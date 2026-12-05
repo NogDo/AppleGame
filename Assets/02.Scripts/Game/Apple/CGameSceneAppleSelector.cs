@@ -83,6 +83,7 @@ public class CGameSceneAppleSelector : MonoBehaviour
             // 영역 안에 있는지 판단
             if (dragArea.Contains(arrApple[i].transform.localPosition))
             {
+                // TODO : 연출을 추가했을때는 사과가 Active를 유지한 상태로 연출을 진행하고 나중에 Active가 비활성화됨, 따라서 이미 제거한 사과인지 추가 검증 필요
                 // 활성화된 사과인지 판단
                 if (arrApple[i].gameObject.activeSelf)
                 {

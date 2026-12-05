@@ -67,5 +67,8 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "AppleGame.slnx"
+    "dotnet.defaultSolution": "AppleGame.slnx",
+    "todo-tree.filtering.includeGlobs": [
+        "**/Assets/02.Scripts/**"
+    ]
 }
