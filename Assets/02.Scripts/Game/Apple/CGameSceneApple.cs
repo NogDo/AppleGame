@@ -10,7 +10,9 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
     [Header("연출 관련")]
     [SerializeField] private MMF_Player mmfPop;
 
-    private TextMeshPro _tmpNumber;
+    [Header("숫자 관련")]
+    [SerializeField] private SpriteRenderer spriteRendererNumber;
+
     private SpriteRenderer _spriteRenderer;
     private Rigidbody2D _rigidbody2D;
 
@@ -35,11 +37,12 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
 
     #endregion
 
-    public void Numbering(int number)
+    
+    public void Numbering(int number, Sprite sprNumber)
     {
         Number = number;
 
-        _tmpNumber.text = Number.ToString();
+        spriteRendererNumber.sprite = sprNumber;
     }
 
     public void SetLayout(Vector2 position, Vector2 size)
@@ -56,7 +59,6 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
     /// </summary>
     public void Init()
     {
-        _tmpNumber = GetComponentInChildren<TextMeshPro>(true);
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _rigidbody2D = GetComponent<Rigidbody2D>();
     }
@@ -81,7 +83,7 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
 
         // layer 설정 초기화
         _spriteRenderer.sortingOrder = 0;
-        _tmpNumber.sortingOrder = 1;
+        spriteRendererNumber.sortingOrder = 1;
 
         // 연출 진행 여부 초기화
         IsPopped = false;
@@ -114,8 +116,9 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
         
         // layer 위로
         _spriteRenderer.sortingOrder = 1;
-        _tmpNumber.sortingOrder = 2;
+        spriteRendererNumber.sortingOrder = 2;
 
         mmfPop.PlayFeedbacks();
     }
+
 }

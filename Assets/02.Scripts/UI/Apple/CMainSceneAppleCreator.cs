@@ -6,8 +6,12 @@ public class CMainSceneAppleCreator : MonoBehaviour
 {
     #region private 변수
 
+    [Header("캔버스")]
     [SerializeField] private Canvas canvas;
+
+    [Header("사과 관련")]
     [SerializeField] private CMainSceneApple applePrefab;
+    [SerializeField] private Sprite[] _sprArrNumber;
     [SerializeField] private RectTransform rtApplePool;
 
     // UI 관련
@@ -109,7 +113,7 @@ public class CMainSceneAppleCreator : MonoBehaviour
         // 사과에 번호 할당
         for (int i = 0; i < _nArrNumber.Length; i++)
         {
-            _arrApplePool[i].Numbering(_nArrNumber[i]);
+            _arrApplePool[i].Numbering(_nArrNumber[i], _sprArrNumber[_nArrNumber[i] - 1]);
         }
     }
 

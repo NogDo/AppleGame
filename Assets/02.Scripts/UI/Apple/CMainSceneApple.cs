@@ -6,9 +6,10 @@ public class CMainSceneApple : MonoBehaviour, IAppleSetting
 {
     #region private 변수
 
+    [SerializeField] private Image _imgNumber;
+
     private RectTransform _rt;
     private Image _img;
-    private TextMeshProUGUI _tmpNumber;
 
     #endregion
 
@@ -22,11 +23,11 @@ public class CMainSceneApple : MonoBehaviour, IAppleSetting
 
     #endregion
 
-    public void Numbering(int number)
+    public void Numbering(int number, Sprite sprNumber)
     {
-        Number = number;
+        _imgNumber.sprite = sprNumber;
 
-        _tmpNumber.text = Number.ToString();
+        Number = number;
     }
 
     public void SetLayout(Vector2 position, Vector2 size)
@@ -42,6 +43,5 @@ public class CMainSceneApple : MonoBehaviour, IAppleSetting
     {
         _img = GetComponent<Image>();
         _rt = GetComponent<RectTransform>();
-        _tmpNumber = GetComponentInChildren<TextMeshProUGUI>(true);
     }
 }

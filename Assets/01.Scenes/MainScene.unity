@@ -2297,6 +2297,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CAppleCreator
   canvas: {fileID: 1232638693}
   applePrefab: {fileID: -3682797983723798346, guid: 2753c9704a851434e9e83ffe887c7072, type: 3}
+  _sprArrNumber:
+  - {fileID: 21300000, guid: dfb45b57b20486b43af8eb0cd1a96681, type: 3}
+  - {fileID: 21300000, guid: 4977e1dbb11446d48bba5b549ac1fdec, type: 3}
+  - {fileID: 21300000, guid: b3356514b04aad94f843bbf63108146b, type: 3}
+  - {fileID: 21300000, guid: a83feacc4c2eb6b48856093f7471c298, type: 3}
+  - {fileID: 21300000, guid: fd504eb4664e8da40bbdcbf7f3774262, type: 3}
+  - {fileID: 21300000, guid: d25d2174fe7b4ce44abbf5c16ec09bb1, type: 3}
+  - {fileID: 21300000, guid: 48187d6c5673a584cab953fb71172b0a, type: 3}
+  - {fileID: 21300000, guid: 95bea545438ae894d83d16c3063e5a7b, type: 3}
+  - {fileID: 21300000, guid: 1aba2c5f545f3224ba55636b81501087, type: 3}
   rtApplePool: {fileID: 730499918}
 --- !u!1 &1297861015
 GameObject:
@@ -2609,6 +2619,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CGameSceneAppleCreator
   applePrefab: {fileID: 5614288975027119789, guid: e0bf691ee3e9a114f9c3f9e05e01b5a2, type: 3}
+  _sprArrNumber:
+  - {fileID: 21300000, guid: dfb45b57b20486b43af8eb0cd1a96681, type: 3}
+  - {fileID: 21300000, guid: 4977e1dbb11446d48bba5b549ac1fdec, type: 3}
+  - {fileID: 21300000, guid: b3356514b04aad94f843bbf63108146b, type: 3}
+  - {fileID: 21300000, guid: a83feacc4c2eb6b48856093f7471c298, type: 3}
+  - {fileID: 21300000, guid: fd504eb4664e8da40bbdcbf7f3774262, type: 3}
+  - {fileID: 21300000, guid: d25d2174fe7b4ce44abbf5c16ec09bb1, type: 3}
+  - {fileID: 21300000, guid: 48187d6c5673a584cab953fb71172b0a, type: 3}
+  - {fileID: 21300000, guid: 95bea545438ae894d83d16c3063e5a7b, type: 3}
+  - {fileID: 21300000, guid: 1aba2c5f545f3224ba55636b81501087, type: 3}
   tfAppleParent: {fileID: 1297861017}
 --- !u!1 &1464621489
 GameObject:

@@ -4,8 +4,9 @@ public class CGameSceneAppleCreator : MonoBehaviour
 {
     #region private 변수
 
-    [Header("생성할 사과 프리팹")]
+    [Header("생성할 사과 프리팹, 숫자")]
     [SerializeField] private CGameSceneApple applePrefab;
+    [SerializeField] private Sprite[] _sprArrNumber;
 
     [Header("사과가 생성될 공간")]
 
@@ -126,7 +127,7 @@ public class CGameSceneAppleCreator : MonoBehaviour
         for (int i = 0; i < _nArrNumber.Length; i++)
         {
             _arrApplePool[i].ResetState();
-            _arrApplePool[i].Numbering(_nArrNumber[i]);
+            _arrApplePool[i].Numbering(_nArrNumber[i], _sprArrNumber[_nArrNumber[i] - 1]);
             _arrApplePool[i].gameObject.SetActive(true);
         }
     }
