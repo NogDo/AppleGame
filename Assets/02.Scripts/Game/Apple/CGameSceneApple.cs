@@ -79,6 +79,10 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
         transform.localPosition = _v2OriginPos;
         transform.localScale = new Vector3(_v2OriginSize.x, _v2OriginSize.x, _v2OriginSize.x);
 
+        // layer 설정 초기화
+        _spriteRenderer.sortingOrder = 0;
+        _tmpNumber.sortingOrder = 1;
+
         // 연출 진행 여부 초기화
         IsPopped = false;
     }
@@ -104,9 +108,13 @@ public class CGameSceneApple : MonoBehaviour, IAppleSetting
     {
         // 연출 진행
         IsPopped = true;
-
+        
         // 물리 실행
         _rigidbody2D.bodyType = RigidbodyType2D.Dynamic;
+        
+        // layer 위로
+        _spriteRenderer.sortingOrder = 1;
+        _tmpNumber.sortingOrder = 2;
 
         mmfPop.PlayFeedbacks();
     }
