@@ -19,14 +19,14 @@ public class CGameSceneAppleSelector : MonoBehaviour
     [Header ("점수 관련")]
     [SerializeField] private CGameSceneManager gameSceneManager;
 
-    private CGameSceneApple[] arrApple;
+    private CGameSceneApple[] _arrApple;
     private List<CGameSceneApple> _listSelectedApple = new List<CGameSceneApple>(GameRule.GameSceneAppleCount);
 
     #endregion
 
     private void Start()
     {
-        arrApple = appleCreator.GetApples();
+        _arrApple = appleCreator.GetApples();
 
         dragController.OnDrag += Select;
         dragController.OnDragEnd += CheckScore;
@@ -53,22 +53,22 @@ public class CGameSceneAppleSelector : MonoBehaviour
     /// <param name="dragArea">드래그 영역</param>
     private void Select(Rect dragArea)
     {
-        for (int i = 0; i < arrApple.Length; i++)
+        for (int i = 0; i < _arrApple.Length; i++)
         {
             // 연출 진행중인 사과는 건너뛰기
-            if (arrApple[i].IsPopped)
+            if (_arrApple[i].IsPopped)
             {
                 continue;
             }
 
-            if (dragArea.Contains(arrApple[i].transform.localPosition))
+            if (dragArea.Contains(_arrApple[i].transform.localPosition))
             {
-                arrApple[i].SetMaterial(matOutline);
+                _arrApple[i].SetMaterial(matOutline);
             }
 
             else
             {
-                arrApple[i].SetMaterial(matDefault);
+                _arrApple[i].SetMaterial(matDefault);
             }
         }
     }
@@ -85,17 +85,17 @@ public class CGameSceneAppleSelector : MonoBehaviour
         int sum = 0;
 
         // 영역 안 사과들의 총합을 구함
-        for (int i = 0; i < arrApple.Length; i++)
+        for (int i = 0; i < _arrApple.Length; i++)
         {
             // 영역 안에 있는지 판단
-            if (dragArea.Contains(arrApple[i].transform.localPosition))
+            if (dragArea.Contains(_arrApple[i].transform.localPosition))
             {
                 // 연출이 진행된 사과인지 판단
                 // 연출이 진행됐다면, 이미 점수를 얻은 사과기때문에 실행 X
-                if (arrApple[i].IsPopped == false)
+                if (_arrApple[i].IsPopped == false)
                 {
-                    sum += arrApple[i].Number;
-                    _listSelectedApple.Add(arrApple[i]);
+                    sum += _arrApple[i].Number;
+                    _listSelectedApple.Add(_arrApple[i]);
                 }
             }
         }
@@ -128,9 +128,9 @@ public class CGameSceneAppleSelector : MonoBehaviour
     /// </summary>
     private void SetAppleDefaultMaterial()
     {
-        for (int i = 0; i < arrApple.Length; i++)
+        for (int i = 0; i < _arrApple.Length; i++)
         {
-            arrApple[i].SetMaterial(matDefault);
+            _arrApple[i].SetMaterial(matDefault);
         }
     }
 }
