@@ -14,6 +14,7 @@ public class CGameSceneAppleSelector : MonoBehaviour
     [Header ("Material")]
     [SerializeField] private Material matDefault;
     [SerializeField] private Material matOutline;
+    [SerializeField] private Material matFade;
 
     [Header ("점수 관련")]
     [SerializeField] private CGameSceneManager gameSceneManager;
@@ -54,6 +55,12 @@ public class CGameSceneAppleSelector : MonoBehaviour
     {
         for (int i = 0; i < arrApple.Length; i++)
         {
+            // 연출 진행중인 사과는 건너뛰기
+            if (arrApple[i].IsPopped)
+            {
+                continue;
+            }
+
             if (dragArea.Contains(arrApple[i].transform.localPosition))
             {
                 arrApple[i].SetMaterial(matOutline);
@@ -96,9 +103,11 @@ public class CGameSceneAppleSelector : MonoBehaviour
         // 목표 숫자라면 연출 활성화
         if (sum == GameRule.TargetNumber)
         {
+            // 연출 활성화 및 불투명 Material 적용
             for (int i = 0; i < _listSelectedApple.Count; i++)
             {
                 _listSelectedApple[i].Pop();
+                _listSelectedApple[i].SetMaterial(matFade);
             }
 
             gameSceneManager.AddScore(_listSelectedApple.Count);
