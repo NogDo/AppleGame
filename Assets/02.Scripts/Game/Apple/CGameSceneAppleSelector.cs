@@ -81,7 +81,6 @@ public class CGameSceneAppleSelector : MonoBehaviour
     {
         // 선택된 사과 리스트 Clear
         _listSelectedApple.Clear();
-
         int sum = 0;
 
         // 영역 안 사과들의 총합을 구함
