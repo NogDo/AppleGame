@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class CScoreController : MonoBehaviour
 {
@@ -7,12 +8,14 @@ public class CScoreController : MonoBehaviour
 
     [SerializeField] private CGameSceneManager gameSceneManager;
     [SerializeField] private TextMeshProUGUI tmpScore;
+    [SerializeField] private TextMeshProUGUI tmpScroeEndPopup;
 
     #endregion
 
     private void Start()
     {
         gameSceneManager.OnScoreChanged += ChangeScoreText;
+        GameManager.Instance.OnGameEnd += SetEndPopupScore;
     }
 
     /// <summary>
@@ -22,5 +25,13 @@ public class CScoreController : MonoBehaviour
     private void ChangeScoreText(int score)
     {
         tmpScore.text = score.ToString();
+    }
+
+    /// <summary>
+    /// 게임 종료 팝업창의 스코어를 설정한다.
+    /// </summary>
+    private void SetEndPopupScore()
+    {
+        tmpScroeEndPopup.text = tmpScore.text;
     }
 }

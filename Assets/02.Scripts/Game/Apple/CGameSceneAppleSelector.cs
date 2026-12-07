@@ -111,8 +111,12 @@ public class CGameSceneAppleSelector : MonoBehaviour
 
             gameSceneManager.AddScore(_listSelectedApple.Count);
 
+            // TODO : 더 연결될 수 있는 조합이 있는지 체크하기, 조합이 없다면 게임 종료
+
+
             // Material을 일반으로 돌릴필요 없어서 return.
             return;
+
         }
 
         // Material을 일반으로 되돌리기

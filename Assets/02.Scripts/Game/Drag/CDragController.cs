@@ -21,6 +21,7 @@ public class CDragController : MonoBehaviour
     private Vector2 _v2EndPosition;
     private Rect _rectDragArea;
     private int _nActiveFingerId = -1;
+    private bool _isDragEnable = true;
 
     // 메인 카메라
     private Camera _camMain;
@@ -46,19 +47,29 @@ public class CDragController : MonoBehaviour
 
     private void Start()
     {
-        GameManager.Instance.OnRetry += ResetValue;
+        GameManager.Instance.OnGameStart += EnableDrag;
+        GameManager.Instance.OnRetry += EnableDrag;
+        GameManager.Instance.OnGameEnd += DisableDrag;
     }
 
     private void OnDestroy()
     {
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.OnRetry -= ResetValue;
+            GameManager.Instance.OnGameStart -= EnableDrag;
+            GameManager.Instance.OnRetry -= EnableDrag;
+            GameManager.Instance.OnGameEnd -= DisableDrag;
         }
     }
 
     private void Update()
-    {
+    {   
+        // 드래그 제어
+        if (_isDragEnable == false)
+        {
+            return;
+        }
+
         // 터치 가져오기
         var touches = EnhancedTouch.Touch.activeTouches;
 
@@ -88,6 +99,27 @@ public class CDragController : MonoBehaviour
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// 드래그 허용
+    /// </summary>
+    private void EnableDrag()
+    {
+        ResetValue();
+        _isDragEnable = true;
+    }
+
+    /// <summary>
+    /// 드래그 차단
+    /// </summary>
+    private void DisableDrag()
+    {
+        ResetValue();
+        _isDragEnable = false;
+
+        sprDragArea.gameObject.SetActive(false);
+        sprDragArea.size = Vector2.zero;
     }
 
     /// <summary>

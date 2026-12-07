@@ -733,6 +733,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CScoreController
   gameSceneManager: {fileID: 1791447894}
   tmpScore: {fileID: 941001304}
+  tmpScroeEndPopup: {fileID: 1343966638}
 --- !u!1 &415411718
 GameObject:
   m_ObjectHideFlags: 0
@@ -3360,6 +3361,7 @@ GameObject:
   - component: {fileID: 1936876332}
   - component: {fileID: 1936876334}
   - component: {fileID: 1936876333}
+  - component: {fileID: 1936876335}
   m_Layer: 5
   m_Name: GameEndPopup
   m_TagString: Untagged
@@ -3425,6 +3427,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1936876331}
   m_CullTransparentMesh: 1
+--- !u!114 &1936876335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936876331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33102f114c9ba9a439a03a605ec74070, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIGameEndPopupButton
+  btnHome: {fileID: 1464902645}
+  btnRetry: {fileID: 1704975542}
 --- !u!1 &2017722199
 GameObject:
   m_ObjectHideFlags: 0

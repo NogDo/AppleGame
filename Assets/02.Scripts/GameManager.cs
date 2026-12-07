@@ -47,7 +47,8 @@ public class GameManager : BaseSingleton<GameManager>
     /// <summary>
     /// 사과 게임 종료
     /// </summary>
-    public void GameEnd()
+    /// <param name="isTimeOver">시간 초과로 게임이 종료된건지</param>
+    public void GameEnd(bool isTimeOver)
     {
         OnGameEnd?.Invoke();
     }

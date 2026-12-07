@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class UIPopupControl : MonoBehaviour
@@ -8,13 +9,24 @@ public class UIPopupControl : MonoBehaviour
 
     #endregion
 
-    #region public 변수
-
-    #endregion
-
-    void Start()
+    private void Start()
     {
-        
+        GameManager.Instance.OnGameStart += OnGameStart;
+        GameManager.Instance.OnGameEnd += OnGameEnd;
+        GameManager.Instance.OnRetry += OnRetry;
+        GameManager.Instance.OnReturnMain += OnReturnMain;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnGameStart -= OnGameStart;
+            GameManager.Instance.OnGameEnd -= OnGameEnd;
+            GameManager.Instance.OnRetry -= OnRetry;
+            GameManager.Instance.OnReturnMain -= OnReturnMain;
+        }
+
     }
 
     /// <summary>
@@ -22,22 +34,30 @@ public class UIPopupControl : MonoBehaviour
     /// </summary>
     private void OnGameStart()
     {
-        
+        oGameEndPopup.SetActive(false);
     }
 
     /// <summary>
-    /// 게임이 끝났을 때 패널 컨트롤
+    /// 게임이 끝났을 때 팝업 컨트롤
     /// </summary>
     private void OnGameEnd()
     {
-        
+        oGameEndPopup.SetActive(true);
     }
 
     /// <summary>
-    /// 메인으로 돌아갔을 때 패널 컨트롤
+    /// 게임을 재시작했을 때 팝업 컨트롤
+    /// </summary>
+    private void OnRetry()
+    {
+        oGameEndPopup.SetActive(false);
+    }
+
+    /// <summary>
+    /// 메인으로 돌아갔을 때 팝업 컨트롤
     /// </summary>
     private void OnReturnMain()
     {
-        
+        oGameEndPopup.SetActive(false);
     }
 }
