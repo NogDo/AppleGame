@@ -1,0 +1,99 @@
+# iOS 테스트 빌드 (서명 없는 .ipa 생성)
+# 1단계(Linux): Unity로 Xcode 프로젝트 생성
+# 2단계(macOS): Xcode로 서명 없이 컴파일 후 .ipa로 패키징
+# 결과 .ipa는 Sideloadly 등으로 무료 Apple ID 서명 후 설치
+
+name: iOS Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  unity-build:
+    name: Unity → Xcode 프로젝트
+    runs-on: ubuntu-latest
+    steps:
+      - name: 디스크 공간 확보
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Library 캐시
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-iOS-
+
+      - name: Unity iOS 빌드
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: iOS
+
+      # 실행 권한 등 파일 속성을 유지하기 위해 tar로 묶어서 업로드
+      - name: Xcode 프로젝트 압축
+        run: tar -czf xcode-project.tar.gz -C build/iOS iOS
+
+      - name: Xcode 프로젝트 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcode-project
+          path: xcode-project.tar.gz
+          retention-days: 1
+
+  xcode-build:
+    name: Xcode → .ipa
+    needs: unity-build
+    runs-on: macos-latest
+    steps:
+      - name: Xcode 프로젝트 다운로드
+        uses: actions/download-artifact@v4
+        with:
+          name: xcode-project
+
+      - name: 압축 해제
+        run: tar -xzf xcode-project.tar.gz
+
+      - name: 서명 없이 컴파일
+        working-directory: iOS
+        run: |
+          xcodebuild \
+            -project Unity-iPhone.xcodeproj \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: .ipa 패키징
+        run: |
+          APP_PATH=$(find iOS/DerivedData/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          echo "앱 경로: $APP_PATH"
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry AppleGame.ipa Payload
+
+      - name: .ipa 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: AppleGame-ipa
+          path: AppleGame.ipa
+          retention-days: 7
