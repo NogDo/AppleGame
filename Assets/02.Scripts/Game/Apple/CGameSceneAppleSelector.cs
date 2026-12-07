@@ -117,7 +117,6 @@ public class CGameSceneAppleSelector : MonoBehaviour
                 GameManager.Instance.GameEnd(EGameEndReason.CLEAR);
             }
 
-            // TODO : 더 연결될 수 있는 조합이 있는지 체크하기, 조합이 없다면 게임 종료
             // 조합이 가능한지 체크
             if (CheckCanMove() == false)
             {
@@ -141,8 +140,53 @@ public class CGameSceneAppleSelector : MonoBehaviour
     /// </summary>
     private bool CheckCanMove()
     {
-        
-        
+        int cols = GameRule.GameSceneCols;
+        int rows = GameRule.GameSceneRows;
+        int[] colSum = new int[cols];
+
+        for (int top = 0; top < rows; top++)
+        {
+            // 행배열 초기화
+            Array.Clear(colSum, 0, cols);
+
+            for (int bottom = top; bottom < rows; bottom++)
+            {
+                // Top to Bottom으로 더하면서 검사
+                for (int col = 0; col < cols; col++)
+                {
+                    CGameSceneApple apple = _arrApple[bottom * cols + col];
+
+                    if (apple.IsPopped == false)
+                    {
+                        colSum[col] += apple.Number;
+                    }
+                }
+
+                // Left to Right로 더하면서 검사
+                for (int left = 0; left < cols; left++)
+                {
+                    int horizontalSum = 0;
+                    
+                    for (int right = left; right < cols; right++)
+                    {
+                        horizontalSum += colSum[right];
+
+                        // 타겟 넘버면 조합이 가능하다는 것이니 True 반환
+                        if (horizontalSum == GameRule.TargetNumber)
+                        {
+                            return true;
+                        }
+                        
+                        // 타겟 넘버를 넘었다면, 좌로 넓히는건 중단
+                        if (horizontalSum > GameRule.TargetNumber)
+                        {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
         return false;
     }
 
