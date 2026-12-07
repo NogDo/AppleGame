@@ -16,6 +16,7 @@ public static class GameRule
     public static int GameSceneAppleCount => GameSceneCols * GameSceneRows;
     public static int TargetNumber = 10;
     public static int GameTime = 200;
+    public static float AppleSpacingRatio = 0.05f;
 
     #endregion
 }

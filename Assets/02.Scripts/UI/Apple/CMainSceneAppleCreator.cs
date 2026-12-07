@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using MoreMountains.Tools;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CMainSceneAppleCreator : MonoBehaviour
@@ -83,20 +85,31 @@ public class CMainSceneAppleCreator : MonoBehaviour
 
         Vector2 poolSize = rtApplePool.rect.size;
 
-        float appleSize = Mathf.Min(poolSize.x / GameRule.MainSceneCols, poolSize.y / GameRule.MainSceneRows);
+        int cols = GameRule.MainSceneCols;
+        int rows = GameRule.MainSceneRows;
+        float ratio = GameRule.AppleSpacingRatio;
 
-        float spacingX = (poolSize.x - GameRule.MainSceneCols * appleSize) / (GameRule.MainSceneCols + 1);
-        float spacingY = (poolSize.y - GameRule.MainSceneRows * appleSize) / (GameRule.MainSceneRows + 1);
+        // 사과 사이즈
+        float appleSize = Mathf.Min(poolSize.x / (cols + (cols - 1) * ratio), poolSize.y / (rows + (rows - 1) * ratio));
+        float spacing = appleSize * ratio;
+
+        // 그리드 전체 크기
+        float gridWidth = cols * appleSize + (cols - 1) * spacing;
+        float gridHeight = rows * appleSize + (rows - 1) * spacing;
+
+        // 남는 여백 가운데 정렬
+        float offsetX = (poolSize.x - gridWidth) * 0.5f;
+        float offsetY = (poolSize.y - gridHeight) * 0.5f;
 
         Vector2 appleSizeVec = new Vector2(appleSize, appleSize);
 
         for (int i = 0; i < _nArrNumber.Length; i++)
         {
-            int col = i % GameRule.MainSceneCols;
-            int row = i / GameRule.MainSceneCols;
+            int col = i % cols;
+            int row = i / cols;
 
-            float x = -poolSize.x / 2f + spacingX + col * (appleSize + spacingX) + appleSize / 2f;
-            float y =  poolSize.y / 2f - spacingY - row * (appleSize + spacingY) - appleSize / 2f;
+            float x = -poolSize.x / 2f + offsetX + col * (appleSize + spacing) + appleSize / 2f;
+            float y = poolSize.y / 2f - offsetY - row * (appleSize + spacing) - appleSize / 2f;
 
             _arrApplePool[i].SetLayout(new Vector2(x, y), appleSizeVec);
         }

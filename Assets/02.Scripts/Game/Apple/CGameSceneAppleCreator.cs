@@ -1,3 +1,4 @@
+using System.Threading;
 using UnityEngine;
 
 public class CGameSceneAppleCreator : MonoBehaviour
@@ -88,13 +89,23 @@ public class CGameSceneAppleCreator : MonoBehaviour
     private void ArrangeInGrid()
     {
         // 사과 크기 및 배치 간격 구하기
-        float safeWidth  = _v3GridRightBottom.x - _v3GridLeftTop.x;
+        float safeWidth = _v3GridRightBottom.x - _v3GridLeftTop.x;
         float safeHeight = _v3GridLeftTop.y - _v3GridRightBottom.y;
 
-        float appleSize = Mathf.Min(safeWidth / GameRule.GameSceneCols, safeHeight / GameRule.GameSceneRows);
+        int cols = GameRule.GameSceneCols;
+        int rows = GameRule.GameSceneRows;
+        float ratio = GameRule.AppleSpacingRatio;
 
-        float spacingX = (safeWidth  - GameRule.GameSceneCols * appleSize) / (GameRule.GameSceneCols + 1);
-        float spacingY = (safeHeight - GameRule.GameSceneRows * appleSize) / (GameRule.GameSceneRows + 1);
+        // 사과간 간격에 따른 사과 이미지 크기 계산
+        float appleSize = Mathf.Min(safeWidth / (cols + (cols - 1) * ratio), (safeHeight / (rows + (rows - 1) * ratio)));
+        float spacing = appleSize * ratio;
+
+        // 그리드 전체 크기 및 영역 중앙 정렬용 여백
+        float gridWidth = cols * appleSize + (cols - 1) * spacing;
+        float gridHeight = rows * appleSize + (rows - 1) * spacing;
+
+        float offsetX = (safeWidth - gridWidth) * 0.5f;
+        float offsetY = (safeHeight - gridHeight) * 0.5f;
 
         Vector2 nativeSize = _arrApplePool[0].GetComponent<SpriteRenderer>().sprite.bounds.size;
         float scale = appleSize / Mathf.Max(nativeSize.x, nativeSize.y);
@@ -106,8 +117,8 @@ public class CGameSceneAppleCreator : MonoBehaviour
         {
             for (int col = 0; col < GameRule.GameSceneCols; col++)
             {
-                float x = _v3GridLeftTop.x + spacingX + col * (appleSize + spacingX) + appleSize * 0.5f;
-                float y = _v3GridLeftTop.y - spacingY - row * (appleSize + spacingY) - appleSize * 0.5f;
+                float x = _v3GridLeftTop.x + offsetX + col * (appleSize + spacing) + appleSize * 0.5f;
+                float y = _v3GridLeftTop.y - offsetY - row * (appleSize + spacing) - appleSize * 0.5f;
 
                 _arrApplePool[index].SetLayout(new Vector2(x, y), appleScale);
                 index++;
@@ -137,8 +148,10 @@ public class CGameSceneAppleCreator : MonoBehaviour
     /// </summary>
     private void Shuffle()
     {
-         // 1 ~ 9까지 번호 할당
+        // 1 ~ 9까지 번호 할당
+        int count = _nArrNumber.Length;
         int numberCount = GameRule.GameSceneAppleCount / 9;
+        int index = 0;
         for (int i = 0; i < 9; i++)
         {
             int number = i * numberCount;
@@ -146,13 +159,23 @@ public class CGameSceneAppleCreator : MonoBehaviour
             for (int j = 0; j < numberCount; j++)
             {
                 _nArrNumber[number + j] = i + 1;
+                index++;
             }
         }
 
-        // 번호할당 후 남은 2개의 공간은 1 ~ 5하나, 10에서 첫번째 숫자를 뺀 수 하나를 넣는다.
-        int randNum = Random.Range(1, 6);
-        _nArrNumber[_nArrNumber.Length - 2] = randNum;
-        _nArrNumber[_nArrNumber.Length - 1] = 10 - randNum;
+        // 번호할당 후 남은 공간은 합이 10이 되도록 쌍으로 채움
+        while (count - index >= 2)
+        {
+            int randNum = Random.Range(1, 6);
+            _nArrNumber[index++] = randNum;
+            _nArrNumber[index++] = 10 - randNum;
+        }
+
+        // 홀수로 남았다면 랜덤 숫자 채우기
+        if (index < count)
+        {
+            _nArrNumber[index] = Random.Range(1, 10);
+        }
 
         // 번호를 섞는다.
         // Fisher-Yates Shuffle 알고리즘
