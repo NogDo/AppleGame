@@ -151,10 +151,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1207114562}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.3, y: 0.78914815}
-  m_AnchorMax: {x: 0.7, y: 0.89444447}
+  m_AnchorMin: {x: 0.2, y: 0.78914815}
+  m_AnchorMax: {x: 0.8, y: 0.89444447}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0.06352234, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &125015057
 MonoBehaviour:
@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Game Over
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -203,7 +203,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40.5
+  m_fontSize: 50.85
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -220,7 +220,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -3362,6 +3362,7 @@ GameObject:
   - component: {fileID: 1936876334}
   - component: {fileID: 1936876333}
   - component: {fileID: 1936876335}
+  - component: {fileID: 1936876336}
   m_Layer: 5
   m_Name: GameEndPopup
   m_TagString: Untagged
@@ -3441,6 +3442,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIGameEndPopupButton
   btnHome: {fileID: 1464902645}
   btnRetry: {fileID: 1704975542}
+--- !u!114 &1936876336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936876331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5c7508740806ac48891659634e215e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIGameEndPopupText
+  tmpGameover: {fileID: 125015057}
 --- !u!1 &2017722199
 GameObject:
   m_ObjectHideFlags: 0

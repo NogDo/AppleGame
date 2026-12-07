@@ -83,6 +83,6 @@ public class CTimerController : MonoBehaviour
         }
 
         _isRunning = false;
-        GameManager.Instance.GameEnd(true);
+        GameManager.Instance.GameEnd(EGameEndReason.TIMEOVER);
     }
 }

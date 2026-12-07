@@ -8,10 +8,14 @@ public class GameManager : BaseSingleton<GameManager>
 {
     #region public 변수
 
+    // 게임 상태 구독
     public event Action OnGameStart;
     public event Action OnGameEnd;
     public event Action OnReturnMain;
     public event Action OnRetry;
+
+    // 종료 상태
+    public EGameEndReason GameEndReason { get; private set; }
 
     #endregion
 
@@ -47,9 +51,10 @@ public class GameManager : BaseSingleton<GameManager>
     /// <summary>
     /// 사과 게임 종료
     /// </summary>
-    /// <param name="isTimeOver">시간 초과로 게임이 종료된건지</param>
-    public void GameEnd(bool isTimeOver)
+    /// <param name="endReason">게임 종료 상태</param>
+    public void GameEnd(EGameEndReason endReason)
     {
+        GameEndReason = endReason;
         OnGameEnd?.Invoke();
     }
 
