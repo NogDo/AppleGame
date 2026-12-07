@@ -111,8 +111,18 @@ public class CGameSceneAppleSelector : MonoBehaviour
 
             gameSceneManager.AddScore(_listSelectedApple.Count);
 
-            // TODO : 더 연결될 수 있는 조합이 있는지 체크하기, 조합이 없다면 게임 종료
+            // 남은 사과 체크
+            if (gameSceneManager.GetCurrentScore() == GameRule.GameSceneAppleCount)
+            {
+                GameManager.Instance.GameEnd(EGameEndReason.CLEAR);
+            }
 
+            // TODO : 더 연결될 수 있는 조합이 있는지 체크하기, 조합이 없다면 게임 종료
+            // 조합이 가능한지 체크
+            if (CheckCanMove() == false)
+            {
+                GameManager.Instance.GameEnd(EGameEndReason.NOMOREMOVE);
+            }
 
             // Material을 일반으로 돌릴필요 없어서 return.
             return;
@@ -124,6 +134,16 @@ public class CGameSceneAppleSelector : MonoBehaviour
         {
             _listSelectedApple[i].SetMaterial(matDefault);
         }
+    }
+
+    /// <summary>
+    /// 가능한 조합이 있는지 체크
+    /// </summary>
+    private bool CheckCanMove()
+    {
+        
+        
+        return false;
     }
 
     /// <summary>

@@ -94,4 +94,13 @@ public class CGameSceneManager : MonoBehaviour
 
         OnScoreChanged?.Invoke(_nCurrentScore);
     }
+
+    /// <summary>
+    /// 현재 점수를 반환
+    /// </summary>
+    /// <returns>현재 점수</returns>
+    public int GetCurrentScore()
+    {
+        return _nCurrentScore;
+    }
 }
