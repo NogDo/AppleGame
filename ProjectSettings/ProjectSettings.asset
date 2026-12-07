@@ -777,6 +777,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
+    Android: MOREMOUNTAINS_NICEVIBRATIONS_INSTALLED;ALLIN1_URP
     Standalone: MOREMOUNTAINS_NICEVIBRATIONS_INSTALLED;ALLIN1_URP
   additionalCompilerArguments: {}
   platformArchitecture: {}
