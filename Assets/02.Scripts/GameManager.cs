@@ -28,6 +28,8 @@ public class GameManager : BaseSingleton<GameManager>
     protected override void Awake()
     {
         base.Awake();
+
+        Application.targetFrameRate = 60;
     }
 
     protected override void OnApplicationQuit()
