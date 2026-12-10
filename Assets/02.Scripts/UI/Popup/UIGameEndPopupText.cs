@@ -22,15 +22,15 @@ public class UIGameEndPopupText : MonoBehaviour
         switch (GameManager.Instance.GameEndReason)
         {
             case EGameEndReason.TIMEOVER:
-                tmpGameover.text = "Time Over";
+                tmpGameover.text = "타임 오버";
                 break;
 
             case EGameEndReason.NOMOREMOVE:
-                tmpGameover.text = "No More Move";
+                tmpGameover.text = "조합 불가능";
                 break;
 
             case EGameEndReason.CLEAR:
-                tmpGameover.text = "Clear";
+                tmpGameover.text = "모두 완료";
                 break;
         }
     }
