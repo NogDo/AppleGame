@@ -41,6 +41,7 @@ public class CMainSceneAppleCreator : MonoBehaviour
 
     /// <summary>
     /// Anchor를 설정한다.
+    /// 자식 rtApplePool의 영역을 지정하기위해 safe area크기에 맞춤
     /// </summary>
     private void SetAnchor()
     {

@@ -1,5 +1,7 @@
-using System.Threading;
+using System;
 using UnityEngine;
+
+using Random = UnityEngine.Random;
 
 public class CGameSceneAppleCreator : MonoBehaviour
 {
@@ -55,12 +57,15 @@ public class CGameSceneAppleCreator : MonoBehaviour
     {
         Rect safeArea = Screen.safeArea;
         Camera mainCamera = Camera.main;
+        float z = -mainCamera.transform.position.z;
 
-        Vector3 leftTop = mainCamera.ScreenToWorldPoint(new Vector3(safeArea.xMin, safeArea.yMax, -mainCamera.transform.position.z));
-        Vector3 rightBottom = mainCamera.ScreenToWorldPoint(new Vector3(safeArea.xMax, safeArea.yMin, -mainCamera.transform.position.z));
+        // Anchor min, max값 구하기
+        Vector3 min = mainCamera.ScreenToWorldPoint(new Vector3(safeArea.xMin, safeArea.yMin, z));
+        Vector3 max = mainCamera.ScreenToWorldPoint(new Vector3(safeArea.xMax, safeArea.yMax, z));
 
-        _v3GridLeftTop = Vector3.Lerp(leftTop, rightBottom, 0.1f);
-        _v3GridRightBottom = Vector3.Lerp(leftTop, rightBottom, 0.9f);
+        // 사과가 배치될 Anchor 꼭지점
+        _v3GridLeftTop = new Vector3(Mathf.Lerp(min.x, max.x, 0.1f), Mathf.Lerp(min.y, max.y, 0.85f), min.z);
+        _v3GridRightBottom = new Vector3(Mathf.Lerp(min.x, max.x, 0.9f), Mathf.Lerp(min.y, max.y, 0.05f), min.z);
     }
 
     /// <summary>
@@ -110,7 +115,7 @@ public class CGameSceneAppleCreator : MonoBehaviour
         Vector2 nativeSize = _arrApplePool[0].GetComponent<SpriteRenderer>().sprite.bounds.size;
         float scale = appleSize / Mathf.Max(nativeSize.x, nativeSize.y);
         Vector2 appleScale = new(scale, scale);
-
+        
         // 배치
         int index = 0;
         for (int row = 0; row < GameRule.GameSceneRows; row++)
