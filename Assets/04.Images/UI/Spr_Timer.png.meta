@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5d19dd1d3c3015748a42f39d5383e621
+guid: 2b2bb80662c0df446b94da0c521a2a09
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -262643705697530745
-    second: progressBar_yellow_0
+      213: -2699004373965415184
+    second: UI_Timer_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,9 +46,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -126,23 +126,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: progressBar_yellow_0
+      name: UI_Timer_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 549
-        height: 58
+        width: 512
+        height: 512
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 25, y: 0, z: 25, w: 0}
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 78c0863f0f6ea5cf0800000000000000
-      internalID: -262643705697530745
+      spriteID: 0fcd09262d53b8ad0800000000000000
+      internalID: -2699004373965415184
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e29ffa56351b47a42867eae66d287cb1
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      progressBar_yellow_0: -262643705697530745
+      UI_Timer_0: -2699004373965415184
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

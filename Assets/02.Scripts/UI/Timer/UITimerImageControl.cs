@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UITimerImageControl : MonoBehaviour
 {
@@ -6,13 +7,13 @@ public class UITimerImageControl : MonoBehaviour
     
     [SerializeField] private CTimerController timerController;
 
-    private RectTransform _rt;
+    private Image _imgFill;
 
     #endregion
 
     private void Awake()
     {
-        _rt = GetComponent<RectTransform>();
+        _imgFill = GetComponent<Image>();
     }
 
     private void Start()
@@ -34,13 +35,7 @@ public class UITimerImageControl : MonoBehaviour
     /// <param name="time">남은 시간</param>
     private void ChangeImageSize(float time)
     {
-        // 남은 시간 비율을 앵커에 적용
-        Vector2 anchor = Vector2.one;
-        anchor.x = time / GameRule.GameTime;
-
-        _rt.anchorMax = anchor;
-
-        // 조정한 anchor에 이미지를 딱맞게 하기 위해 offset 조정
-        _rt.offsetMax = Vector2.zero;
+        // 남은 시간 비율 적용
+        _imgFill.fillAmount = time / GameRule.GameTime;
     }
 }
