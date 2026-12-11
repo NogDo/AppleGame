@@ -19,6 +19,7 @@ public class UITimerImageControl : MonoBehaviour
     private void Start()
     {
         timerController.OnValueChanged += ChangeImageSize;
+        timerController.OnValueSet += Fill100;
     }
 
     private void OnDestroy()
@@ -26,6 +27,7 @@ public class UITimerImageControl : MonoBehaviour
         if (timerController != null)
         {
             timerController.OnValueChanged -= ChangeImageSize;
+            timerController.OnValueSet -= Fill100;
         }
     }
 
@@ -37,5 +39,14 @@ public class UITimerImageControl : MonoBehaviour
     {
         // 남은 시간 비율 적용
         _imgFill.fillAmount = time / GameRule.GameTime;
+    }
+
+    /// <summary>
+    /// 타이머 게이지를 전부 채운다.
+    /// </summary>
+    /// <param name="time">남은 시간, 안씀</param>
+    private void Fill100(float time)
+    {
+        _imgFill.fillAmount = 1.0f;
     }
 }

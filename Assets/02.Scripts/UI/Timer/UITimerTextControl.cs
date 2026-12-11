@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Timeline;
 
 public class UITimerTextControl : MonoBehaviour
 {
@@ -19,11 +20,16 @@ public class UITimerTextControl : MonoBehaviour
     private void Start()
     {
         timerController.OnValueChanged += ChangeText;
+        timerController.OnValueSet += ChangeText;
     }
 
     private void OnDestroy()
     {
-        timerController.OnValueChanged -= ChangeText;
+        if (timerController != null)
+        {
+            timerController.OnValueChanged -= ChangeText;
+            timerController.OnValueSet -= ChangeText;
+        }
     }
 
     /// <summary>

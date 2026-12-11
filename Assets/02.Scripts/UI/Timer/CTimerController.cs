@@ -6,6 +6,7 @@ public class CTimerController : MonoBehaviour
     #region public 변수
 
     public event Action<float> OnValueChanged;
+    public event Action<float> OnValueSet;
 
     #endregion
 
@@ -13,7 +14,8 @@ public class CTimerController : MonoBehaviour
 
     // 시간 관련
     private float _fCurrentTime = 0;
-    
+    private float _fInfiniteTime = 999;
+
     // 타이머 진행 관련
     private bool _isRunning = false;
 
@@ -54,9 +56,23 @@ public class CTimerController : MonoBehaviour
     /// </summary>
     private void StartTimer()
     {
-        _fCurrentTime = GameRule.GameTime;
+        switch (GameManager.Instance.GameMode)
+        {
+            case EGameMode.TIMEATTACK:
+                _fCurrentTime = 0.0f;
+                _isRunning = true;
+                break;
 
-        _isRunning = true;
+            case EGameMode.NONETIME:
+                _isRunning = false;
+                OnValueSet?.Invoke(_fInfiniteTime);
+                break;
+
+            default:
+                _fCurrentTime = GameRule.GameTime;
+                _isRunning = true;
+                break;
+        }
     }
 
     /// <summary>
@@ -75,7 +91,7 @@ public class CTimerController : MonoBehaviour
     /// 타이머가 종료됐는지 체크
     /// </summary>
     private void EndCheck()
-    {   
+    {
         // 남은 시간이 0초 보다 많다면 return
         if (_fCurrentTime > 0.0f)
         {
