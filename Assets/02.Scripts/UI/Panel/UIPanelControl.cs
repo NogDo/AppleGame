@@ -5,6 +5,7 @@ public class UIPanelControl : MonoBehaviour
     #region private 변수
 
     [SerializeField] private GameObject[] oArrMainPanel;
+    [SerializeField] private GameObject[] oArrSelectModePanel;
     [SerializeField] private GameObject[] oArrGamePanel;
 
     #endregion
@@ -14,6 +15,7 @@ public class UIPanelControl : MonoBehaviour
         GameManager.Instance.OnGameStart += OnGameStart;
         GameManager.Instance.OnGameEnd += OnGameEnd;
         GameManager.Instance.OnReturnMain += OnReturnMain;
+        GameManager.Instance.OnEnterSelectPanel += OnEnterSelectPanel;
 
         Init();
     }
@@ -25,6 +27,7 @@ public class UIPanelControl : MonoBehaviour
             GameManager.Instance.OnGameStart -= OnGameStart;
             GameManager.Instance.OnGameEnd -= OnGameEnd;
             GameManager.Instance.OnReturnMain -= OnReturnMain;
+            GameManager.Instance.OnEnterSelectPanel -= OnEnterSelectPanel;
         }
     }
 
@@ -33,15 +36,9 @@ public class UIPanelControl : MonoBehaviour
     /// </summary>
     private void Init()
     {
-        for (int i = 0; i < oArrMainPanel.Length;i ++)
-        {
-            oArrMainPanel[i].SetActive(true);
-        }
-
-        for (int i = 0; i < oArrGamePanel.Length; i++)
-        {
-            oArrGamePanel[i].SetActive(false);
-        }
+        SetMainPanelActive(true);
+        SetSelectPanelActive(false);
+        SetGamePanelActive(false);
     }
 
     /// <summary>
@@ -49,15 +46,9 @@ public class UIPanelControl : MonoBehaviour
     /// </summary>
     private void OnGameStart()
     {
-        for (int i = 0; i < oArrMainPanel.Length;i ++)
-        {
-            oArrMainPanel[i].SetActive(false);
-        }
-
-        for (int i = 0; i < oArrGamePanel.Length; i++)
-        {
-            oArrGamePanel[i].SetActive(true);
-        }
+        SetMainPanelActive(false);
+        SetSelectPanelActive(false);
+        SetGamePanelActive(true);
     }
 
     /// <summary>
@@ -73,14 +64,54 @@ public class UIPanelControl : MonoBehaviour
     /// </summary>
     private void OnReturnMain()
     {
-        for (int i = 0; i < oArrMainPanel.Length;i ++)
-        {
-            oArrMainPanel[i].SetActive(true);
-        }
+        SetMainPanelActive(true);
+        SetSelectPanelActive(false);
+        SetGamePanelActive(false);
+    }
 
+    /// <summary>
+    /// 게임 모드 선택 화면으로 갔을 때
+    /// </summary>
+    private void OnEnterSelectPanel()
+    {
+        SetMainPanelActive(false);
+        SetSelectPanelActive(true);
+        SetGamePanelActive(false);
+    }
+
+    /// <summary>
+    /// 메인 패널의 Active 상태를 지정
+    /// </summary>
+    /// <param name="active">Active 여부</param>
+    private void SetMainPanelActive(bool active)
+    {
+        for (int i = 0; i < oArrMainPanel.Length; i++)
+        {
+            oArrMainPanel[i].SetActive(active);
+        }
+    }
+
+    /// <summary>
+    /// 게임 패널의 Active 상태를 지정
+    /// </summary>
+    /// <param name="active">Active 여부</param>
+    private void SetGamePanelActive(bool active)
+    {
         for (int i = 0; i < oArrGamePanel.Length; i++)
         {
-            oArrGamePanel[i].SetActive(false);
+            oArrGamePanel[i].SetActive(active);
+        }
+    }
+
+    /// <summary>
+    /// 게임 모드 선택 패널의 Active 상태를 지정
+    /// </summary>
+    /// <param name="active">Active 여부</param>
+    private void SetSelectPanelActive(bool active)
+    {
+        for (int i = 0; i < oArrSelectModePanel.Length; i++)
+        {
+            oArrSelectModePanel[i].SetActive(active);
         }
     }
 }

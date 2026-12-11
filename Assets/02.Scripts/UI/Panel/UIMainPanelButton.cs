@@ -11,6 +11,6 @@ public class UIMainPanelButton : MonoBehaviour
 
     private void Start()
     {
-        btnStart.onClick.AddListener(() => GameManager.Instance.GameStart());
+        btnStart.onClick.AddListener(() => GameManager.Instance.EnterSelectPanel());
     }
 }

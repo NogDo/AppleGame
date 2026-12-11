@@ -13,9 +13,13 @@ public class GameManager : BaseSingleton<GameManager>
     public event Action OnGameEnd;
     public event Action OnReturnMain;
     public event Action OnRetry;
+    public event Action OnEnterSelectPanel;
 
     // 종료 상태
     public EGameEndReason GameEndReason { get; private set; }
+
+    // 게임 모드
+    public EGameMode GameMode { get; private set; }
 
     #endregion
 
@@ -45,8 +49,10 @@ public class GameManager : BaseSingleton<GameManager>
     /// <summary>
     /// 사과 게임 시작
     /// </summary>
-    public void GameStart()
+    /// <param name="gameMode">게임 모드</param>
+    public void GameStart(EGameMode gameMode)
     {
+        GameMode = gameMode;
         OnGameStart?.Invoke();
     }
 
@@ -74,5 +80,13 @@ public class GameManager : BaseSingleton<GameManager>
     public void Retry()
     {
         OnRetry?.Invoke();
+    }
+
+    /// <summary>
+    /// 게임 모드 선택 화면 진입
+    /// </summary>
+    public void EnterSelectPanel()
+    {
+        OnEnterSelectPanel?.Invoke();
     }
 }
