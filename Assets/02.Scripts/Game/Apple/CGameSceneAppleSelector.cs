@@ -33,6 +33,7 @@ public class CGameSceneAppleSelector : MonoBehaviour
 
         GameManager.Instance.OnGameEnd += SetAppleDefaultMaterial;
         GameManager.Instance.OnRetry += SetAppleDefaultMaterial;
+        GameManager.Instance.OnGameStart += SetAppleDefaultMaterial;
     }
 
     private void OnDestroy()
@@ -44,6 +45,7 @@ public class CGameSceneAppleSelector : MonoBehaviour
         {
             GameManager.Instance.OnGameEnd -= SetAppleDefaultMaterial;
             GameManager.Instance.OnRetry -= SetAppleDefaultMaterial;
+            GameManager.Instance.OnGameStart -= SetAppleDefaultMaterial;
         }
     }
 
