@@ -7,16 +7,16 @@ public class CGameSceneAppleSelector : MonoBehaviour
 {
     #region private 변수
 
-    [Header ("드래그 관련")]
+    [Header("드래그 관련")]
     [SerializeField] private CGameSceneAppleCreator appleCreator;
     [SerializeField] private CDragController dragController;
 
-    [Header ("Material")]
+    [Header("Material")]
     [SerializeField] private Material matDefault;
     [SerializeField] private Material matOutline;
     [SerializeField] private Material matFade;
 
-    [Header ("점수 관련")]
+    [Header("점수 관련")]
     [SerializeField] private CGameSceneManager gameSceneManager;
 
     private CGameSceneApple[] _arrApple;
@@ -113,6 +113,16 @@ public class CGameSceneAppleSelector : MonoBehaviour
 
             gameSceneManager.AddScore(_listSelectedApple.Count);
 
+            // 타임어택 모드 완료 여부 체크
+            if (GameManager.Instance.GameMode == EGameMode.TIMEATTACK)
+            {   
+                // 목표 점수를 달성했는지 체크
+                if (gameSceneManager.GetCurrentScore() >= GameRule.TimeAttackTargetNumber)
+                {
+                    GameManager.Instance.GameEnd(EGameEndReason.TIMEATTACKCLEAR);
+                }
+            }
+
             // 남은 사과 체크
             if (gameSceneManager.GetCurrentScore() == GameRule.GameSceneAppleCount)
             {
@@ -168,7 +178,7 @@ public class CGameSceneAppleSelector : MonoBehaviour
                 for (int left = 0; left < cols; left++)
                 {
                     int horizontalSum = 0;
-                    
+
                     for (int right = left; right < cols; right++)
                     {
                         horizontalSum += colSum[right];
@@ -178,7 +188,7 @@ public class CGameSceneAppleSelector : MonoBehaviour
                         {
                             return true;
                         }
-                        
+
                         // 타겟 넘버를 넘었다면, 좌로 넓히는건 중단
                         if (horizontalSum > GameRule.TargetNumber)
                         {

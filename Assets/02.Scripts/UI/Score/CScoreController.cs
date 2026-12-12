@@ -7,6 +7,7 @@ public class CScoreController : MonoBehaviour
     #region private 변수
 
     [SerializeField] private CGameSceneManager gameSceneManager;
+    [SerializeField] private CTimerController timerController;
     [SerializeField] private TextMeshProUGUI tmpScore;
     [SerializeField] private TextMeshProUGUI tmpScroeEndPopup;
 
@@ -32,6 +33,16 @@ public class CScoreController : MonoBehaviour
     /// </summary>
     private void SetEndPopupScore()
     {
-        tmpScroeEndPopup.text = tmpScore.text;
+        // 타임어택 모드일경우 종료창에 걸린 시간을 보여준다.
+        if (GameManager.Instance.GameMode == EGameMode.TIMEATTACK)
+        {
+            tmpScroeEndPopup.text = timerController.CurrentTime.ToString("F3");
+        }
+        // 다른 모드의 경우 달성 점수를 보여준다.
+        else
+        {
+            tmpScroeEndPopup.text = tmpScore.text;
+        }
+
     }
 }

@@ -38,8 +38,10 @@ public class UITimerTextControl : MonoBehaviour
     /// <param name="time">현재 시간</param>
     private void ChangeText(float time)
     {
-        int ceilTime = Mathf.CeilToInt(time);
+        int displayTime = (GameManager.Instance.GameMode != EGameMode.TIMEATTACK)
+                        ? Mathf.CeilToInt(time)
+                        : Mathf.FloorToInt(time);
 
-        _tmpTime.text = ceilTime.ToString();
+        _tmpTime.text = displayTime.ToString();
     }
 }

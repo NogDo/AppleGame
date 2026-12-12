@@ -1076,6 +1076,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CScoreController
   gameSceneManager: {fileID: 1791447894}
+  timerController: {fileID: 526199663}
   tmpScore: {fileID: 941001304}
   tmpScroeEndPopup: {fileID: 1343966638}
 --- !u!1 &415411718

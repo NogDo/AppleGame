@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CTimerController : MonoBehaviour
@@ -8,6 +9,14 @@ public class CTimerController : MonoBehaviour
     public event Action<float> OnValueChanged;
     public event Action<float> OnValueSet;
 
+    /// <summary>
+    /// 현재 시간을 반환
+    /// </summary>
+    /// <value></value>
+    public float CurrentTime
+    {
+        get { return _fCurrentTime; }
+    }
     #endregion
 
     #region private 변수
@@ -18,6 +27,7 @@ public class CTimerController : MonoBehaviour
 
     // 타이머 진행 관련
     private bool _isRunning = false;
+    private EGameMode _eCurrentGameMdoe;
 
     #endregion
 
@@ -29,6 +39,7 @@ public class CTimerController : MonoBehaviour
     private void Start()
     {
         GameManager.Instance.OnRetry += StartTimer;
+        GameManager.Instance.OnGameEnd += StopTimer;
     }
 
     private void OnDestroy()
@@ -36,6 +47,7 @@ public class CTimerController : MonoBehaviour
         if (GameManager.Instance != null)
         {
             GameManager.Instance.OnRetry -= StartTimer;
+            GameManager.Instance.OnGameEnd -= StopTimer;
         }
     }
 
@@ -58,18 +70,28 @@ public class CTimerController : MonoBehaviour
     {
         switch (GameManager.Instance.GameMode)
         {
+            case EGameMode.CLASSIC:
+                _fCurrentTime = GameRule.GameTime;
+                _eCurrentGameMdoe = EGameMode.CLASSIC;
+                _isRunning = true;
+                break;
+
             case EGameMode.TIMEATTACK:
                 _fCurrentTime = 0.0f;
+                _eCurrentGameMdoe = EGameMode.TIMEATTACK;
                 _isRunning = true;
+                OnValueSet?.Invoke(_fInfiniteTime);
                 break;
 
             case EGameMode.NONETIME:
                 _isRunning = false;
+                _eCurrentGameMdoe = EGameMode.NONETIME;
                 OnValueSet?.Invoke(_fInfiniteTime);
                 break;
 
-            default:
+            case EGameMode.COLROW:
                 _fCurrentTime = GameRule.GameTime;
+                _eCurrentGameMdoe = EGameMode.COLROW;
                 _isRunning = true;
                 break;
         }
@@ -80,9 +102,19 @@ public class CTimerController : MonoBehaviour
     /// </summary>
     private void UpdateTime()
     {
-        _fCurrentTime -= Time.deltaTime;
-        // 음수값 처리
-        _fCurrentTime = Mathf.Max(0, _fCurrentTime);
+        // 타임어택
+        if (_eCurrentGameMdoe == EGameMode.TIMEATTACK)
+        {
+            _fCurrentTime += Time.deltaTime;
+        }
+        // 타임어택을 제외한 모드
+        else
+        {
+            _fCurrentTime -= Time.deltaTime;
+            // 음수값 처리
+            _fCurrentTime = Mathf.Max(0, _fCurrentTime);
+        }
+
 
         OnValueChanged?.Invoke(_fCurrentTime);
     }
@@ -100,5 +132,14 @@ public class CTimerController : MonoBehaviour
 
         _isRunning = false;
         GameManager.Instance.GameEnd(EGameEndReason.TIMEOVER);
+    }
+
+    /// <summary>
+    /// 타이머를 멈춘다.
+    /// 타임어택 모드의 경우에 EndCheck에서 타이머를 멈추지 못하기 때문에 게임 종료시 StopTimer를 호출
+    /// </summary>
+    private void StopTimer()
+    {
+        _isRunning = false;
     }
 }

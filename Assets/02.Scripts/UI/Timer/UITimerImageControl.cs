@@ -37,6 +37,12 @@ public class UITimerImageControl : MonoBehaviour
     /// <param name="time">남은 시간</param>
     private void ChangeImageSize(float time)
     {
+        // 타임어택 모드의 경우 타이머 바를 움직이지 않음
+        if (GameManager.Instance.GameMode == EGameMode.TIMEATTACK)
+        {
+            return;
+        }
+
         // 남은 시간 비율 적용
         _imgFill.fillAmount = time / GameRule.GameTime;
     }

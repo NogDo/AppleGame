@@ -32,6 +32,10 @@ public class UIGameEndPopupText : MonoBehaviour
             case EGameEndReason.CLEAR:
                 tmpGameover.text = "모두 완료";
                 break;
+
+            case EGameEndReason.TIMEATTACKCLEAR:
+                tmpGameover.text = "타임어택 종료";
+                break;
         }
     }
 }

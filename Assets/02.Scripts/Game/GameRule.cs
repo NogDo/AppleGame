@@ -17,6 +17,7 @@ public static class GameRule
     public static int TargetNumber = 10;
     public static int GameTime = 120;
     public static float AppleSpacingRatio = 0.05f;
+    public static int TimeAttackTargetNumber = 100;
 
     #endregion
 }

@@ -2,5 +2,6 @@ public enum EGameEndReason
 {
     TIMEOVER,
     NOMOREMOVE,
-    CLEAR
+    CLEAR,
+    TIMEATTACKCLEAR
 }
