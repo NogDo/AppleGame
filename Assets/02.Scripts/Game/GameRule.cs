@@ -2,8 +2,8 @@ public static class GameRule
 {
     #region const 변수
 
-    public const int MainSceneCols = 20;
-    public const int MainSceneRows = 10;
+    public const int MainSceneCols = 18;
+    public const int MainSceneRows = 9;
 
     #endregion
 
@@ -11,10 +11,10 @@ public static class GameRule
 
     public static readonly int MainSceneAppleCount = MainSceneCols * MainSceneRows;
 
-    public static int GameSceneDefaultCols = 20;
-    public static int GameSceneDefaultRows = 10;
-    public static int GameSceneColRowModCols = 20;
-    public static int GameSceneColRowModRows = 10;
+    public static int GameSceneDefaultCols = 18;
+    public static int GameSceneDefaultRows = 9;
+    public static int GameSceneColRowModCols = 18;
+    public static int GameSceneColRowModRows = 9;
     public static int GameSceneColRowModMaxCols = 30;
     public static int GameSceneColRowModMaxRows = 20;
     public static int TargetNumber = 10;
