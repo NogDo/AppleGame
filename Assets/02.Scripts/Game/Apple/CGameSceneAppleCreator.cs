@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 using Random = UnityEngine.Random;
@@ -21,7 +22,12 @@ public class CGameSceneAppleCreator : MonoBehaviour
 
     // 사과 Pool
     private CGameSceneApple[] _arrApplePool;
+    private readonly List<CGameSceneApple> _lActiveApple = new List<CGameSceneApple>(GameRule.GameSceneColRowModMaxCols * GameRule.GameSceneColRowModMaxRows);
     private int[] _nArrNumber;
+
+    // 현재 Col Row 값
+    private int _nCurrentCols;
+    private int _nCurrentRows;
 
     #endregion
 
@@ -29,11 +35,11 @@ public class CGameSceneAppleCreator : MonoBehaviour
     {
         SetAnchor();
         SetPool();
-        ArrangeInGrid();
     }
 
     private void OnEnable()
     {
+        PrepareBoard();
         NumberSetting();
     }
 
@@ -69,24 +75,54 @@ public class CGameSceneAppleCreator : MonoBehaviour
     }
 
     /// <summary>
-    /// Apple 프리팹 및 번호 배열 생성
+    /// 사과 배열 생성
     /// </summary>
     private void SetPool()
     {
-        // 사과 풀 생성
-        _arrApplePool = new CGameSceneApple[GameRule.GameSceneAppleCount];
+        int maxCount = GameRule.GameSceneColRowModMaxCols * GameRule.GameSceneColRowModMaxRows;
+        _arrApplePool = new CGameSceneApple[maxCount];
+        _nArrNumber = new int[maxCount];
 
-        for (int i = 0; i < GameRule.GameSceneAppleCount; i++)
+        for (int i = 0; i < _arrApplePool.Length; i++)
         {
             CGameSceneApple apple = Instantiate(applePrefab, tfAppleParent);
             apple.Init();
 
             _arrApplePool[i] = apple;
         }
-
-        // 사과 번호 배열 생성
-        _nArrNumber = new int[GameRule.GameSceneAppleCount];
     }
+
+    /// <summary>
+    /// 판 크기가 바뀌었다면 사과를 다시 배치
+    /// </summary>
+    private void PrepareBoard()
+    {
+        if (_nCurrentCols == GameRule.CurrentCols && _nCurrentRows == GameRule.CurrentRows)
+        {
+            return;
+        }
+
+        _nCurrentCols = GameRule.CurrentCols;
+        _nCurrentRows = GameRule.CurrentRows;
+        int count = GameRule.CurrentAppleCount;
+
+
+        // 사용할 사과만 등록 후 남는 사과는 비활성화
+        _lActiveApple.Clear();
+        for (int i = 0; i < _arrApplePool.Length; i++)
+        {
+            bool isUse = i < count;
+            _arrApplePool[i].gameObject.SetActive(isUse);
+
+            if (isUse)
+            {
+                _lActiveApple.Add(_arrApplePool[i]);
+            }
+        }
+
+        ArrangeInGrid();
+    }
+
 
     /// <summary>
     /// 사과 배치
@@ -97,8 +133,8 @@ public class CGameSceneAppleCreator : MonoBehaviour
         float safeWidth = _v3GridRightBottom.x - _v3GridLeftTop.x;
         float safeHeight = _v3GridLeftTop.y - _v3GridRightBottom.y;
 
-        int cols = GameRule.GameSceneCols;
-        int rows = GameRule.GameSceneRows;
+        int cols = GameRule.CurrentCols;
+        int rows = GameRule.CurrentRows;
         float ratio = GameRule.AppleSpacingRatio;
 
         // 사과간 간격에 따른 사과 이미지 크기 계산
@@ -112,20 +148,20 @@ public class CGameSceneAppleCreator : MonoBehaviour
         float offsetX = (safeWidth - gridWidth) * 0.5f;
         float offsetY = (safeHeight - gridHeight) * 0.5f;
 
-        Vector2 nativeSize = _arrApplePool[0].GetComponent<SpriteRenderer>().sprite.bounds.size;
+        Vector2 nativeSize = _lActiveApple[0].GetComponent<SpriteRenderer>().sprite.bounds.size;
         float scale = appleSize / Mathf.Max(nativeSize.x, nativeSize.y);
         Vector2 appleScale = new(scale, scale);
-        
+
         // 배치
         int index = 0;
-        for (int row = 0; row < GameRule.GameSceneRows; row++)
+        for (int row = 0; row < GameRule.CurrentRows; row++)
         {
-            for (int col = 0; col < GameRule.GameSceneCols; col++)
+            for (int col = 0; col < GameRule.CurrentCols; col++)
             {
                 float x = _v3GridLeftTop.x + offsetX + col * (appleSize + spacing) + appleSize * 0.5f;
                 float y = _v3GridLeftTop.y - offsetY - row * (appleSize + spacing) - appleSize * 0.5f;
 
-                _arrApplePool[index].SetLayout(new Vector2(x, y), appleScale);
+                _lActiveApple[index].SetLayout(new Vector2(x, y), appleScale);
                 index++;
             }
         }
@@ -140,11 +176,11 @@ public class CGameSceneAppleCreator : MonoBehaviour
         Shuffle();
 
         // 사과에 번호 할당
-        for (int i = 0; i < _nArrNumber.Length; i++)
+        for (int i = 0; i < _lActiveApple.Count; i++)
         {
-            _arrApplePool[i].ResetState();
-            _arrApplePool[i].Numbering(_nArrNumber[i], _sprArrNumber[_nArrNumber[i] - 1]);
-            _arrApplePool[i].gameObject.SetActive(true);
+            _lActiveApple[i].ResetState();
+            _lActiveApple[i].Numbering(_nArrNumber[i], _sprArrNumber[_nArrNumber[i] - 1]);
+            _lActiveApple[i].gameObject.SetActive(true);
         }
     }
 
@@ -154,8 +190,8 @@ public class CGameSceneAppleCreator : MonoBehaviour
     private void Shuffle()
     {
         // 1 ~ 9까지 번호 할당
-        int count = _nArrNumber.Length;
-        int numberCount = GameRule.GameSceneAppleCount / 9;
+        int count = _lActiveApple.Count;
+        int numberCount = GameRule.CurrentAppleCount / 9;
         int index = 0;
         for (int i = 0; i < 9; i++)
         {
@@ -184,7 +220,7 @@ public class CGameSceneAppleCreator : MonoBehaviour
 
         // 번호를 섞는다.
         // Fisher-Yates Shuffle 알고리즘
-        for (int i = _nArrNumber.Length - 1; i > 0; i--)
+        for (int i = _lActiveApple.Count - 1; i > 0; i--)
         {
             int randIndex = Random.Range(0, i + 1);
 
@@ -198,8 +234,8 @@ public class CGameSceneAppleCreator : MonoBehaviour
     /// 생성된 Apple 배열을 반환한다.
     /// </summary>
     /// <returns></returns>
-    public CGameSceneApple[] GetApples()
+    public List<CGameSceneApple> GetApples()
     {
-        return _arrApplePool;
+        return _lActiveApple;
     }
 }

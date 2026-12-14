@@ -19,14 +19,14 @@ public class CGameSceneAppleSelector : MonoBehaviour
     [Header("점수 관련")]
     [SerializeField] private CGameSceneManager gameSceneManager;
 
-    private CGameSceneApple[] _arrApple;
-    private List<CGameSceneApple> _listSelectedApple = new List<CGameSceneApple>(GameRule.GameSceneAppleCount);
+    private List<CGameSceneApple> _lApples;
+    private List<CGameSceneApple> _listSelectedApple = new List<CGameSceneApple>(GameRule.GameSceneColRowModMaxCols * GameRule.GameSceneColRowModMaxRows);
 
     #endregion
 
     private void Start()
     {
-        _arrApple = appleCreator.GetApples();
+        _lApples = appleCreator.GetApples();
 
         dragController.OnDrag += Select;
         dragController.OnDragEnd += CheckScore;
@@ -55,22 +55,22 @@ public class CGameSceneAppleSelector : MonoBehaviour
     /// <param name="dragArea">드래그 영역</param>
     private void Select(Rect dragArea)
     {
-        for (int i = 0; i < _arrApple.Length; i++)
+        for (int i = 0; i < _lApples.Count; i++)
         {
             // 연출 진행중인 사과는 건너뛰기
-            if (_arrApple[i].IsPopped)
+            if (_lApples[i].IsPopped)
             {
                 continue;
             }
 
-            if (dragArea.Contains(_arrApple[i].transform.localPosition))
+            if (dragArea.Contains(_lApples[i].transform.localPosition))
             {
-                _arrApple[i].SetMaterial(matOutline);
+                _lApples[i].SetMaterial(matOutline);
             }
 
             else
             {
-                _arrApple[i].SetMaterial(matDefault);
+                _lApples[i].SetMaterial(matDefault);
             }
         }
     }
@@ -86,17 +86,17 @@ public class CGameSceneAppleSelector : MonoBehaviour
         int sum = 0;
 
         // 영역 안 사과들의 총합을 구함
-        for (int i = 0; i < _arrApple.Length; i++)
+        for (int i = 0; i < _lApples.Count; i++)
         {
             // 영역 안에 있는지 판단
-            if (dragArea.Contains(_arrApple[i].transform.localPosition))
+            if (dragArea.Contains(_lApples[i].transform.localPosition))
             {
                 // 연출이 진행된 사과인지 판단
                 // 연출이 진행됐다면, 이미 점수를 얻은 사과기때문에 실행 X
-                if (_arrApple[i].IsPopped == false)
+                if (_lApples[i].IsPopped == false)
                 {
-                    sum += _arrApple[i].Number;
-                    _listSelectedApple.Add(_arrApple[i]);
+                    sum += _lApples[i].Number;
+                    _listSelectedApple.Add(_lApples[i]);
                 }
             }
         }
@@ -124,7 +124,7 @@ public class CGameSceneAppleSelector : MonoBehaviour
             }
 
             // 남은 사과 체크
-            if (gameSceneManager.GetCurrentScore() == GameRule.GameSceneAppleCount)
+            if (gameSceneManager.GetCurrentScore() == GameRule.CurrentAppleCount)
             {
                 GameManager.Instance.GameEnd(EGameEndReason.CLEAR);
             }
@@ -152,8 +152,8 @@ public class CGameSceneAppleSelector : MonoBehaviour
     /// </summary>
     private bool CheckCanMove()
     {
-        int cols = GameRule.GameSceneCols;
-        int rows = GameRule.GameSceneRows;
+        int cols = GameRule.CurrentCols;
+        int rows = GameRule.CurrentRows;
         int[] colSum = new int[cols];
 
         for (int top = 0; top < rows; top++)
@@ -166,7 +166,7 @@ public class CGameSceneAppleSelector : MonoBehaviour
                 // Top to Bottom으로 더하면서 검사
                 for (int col = 0; col < cols; col++)
                 {
-                    CGameSceneApple apple = _arrApple[bottom * cols + col];
+                    CGameSceneApple apple = _lApples[bottom * cols + col];
 
                     if (apple.IsPopped == false)
                     {
@@ -207,9 +207,9 @@ public class CGameSceneAppleSelector : MonoBehaviour
     /// </summary>
     private void SetAppleDefaultMaterial()
     {
-        for (int i = 0; i < _arrApple.Length; i++)
+        for (int i = 0; i < _lApples.Count; i++)
         {
-            _arrApple[i].SetMaterial(matDefault);
+            _lApples[i].SetMaterial(matDefault);
         }
     }
 }

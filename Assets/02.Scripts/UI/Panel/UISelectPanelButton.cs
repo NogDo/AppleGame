@@ -9,15 +9,16 @@ public class UISelectPanelButton : MonoBehaviour
     [SerializeField] private Button btnTimeAttack;
     [SerializeField] private Button btnNoneTime;
     [SerializeField] private Button btnColRow;
+    [SerializeField] private GameObject oColRowSettingPopup;
 
     #endregion
 
     private void Start()
     {
-        // TODO : 게임 START에 모드 지정하는 기능 추가.
         btnClassic.onClick.AddListener(() => GameManager.Instance.GameStart(EGameMode.CLASSIC));
         btnTimeAttack.onClick.AddListener(() => GameManager.Instance.GameStart(EGameMode.TIMEATTACK));
         btnNoneTime.onClick.AddListener(() => GameManager.Instance.GameStart(EGameMode.NONETIME));
-        btnColRow.onClick.AddListener(() => GameManager.Instance.GameStart(EGameMode.COLROW));
+        // TODO : ColRow모드는 게임을 바로 시작하지 않고 행, 열을 지정할 수 있는 팝업창이 뜨도록
+        btnColRow.onClick.AddListener(() => oColRowSettingPopup.SetActive(true));
     }
 }

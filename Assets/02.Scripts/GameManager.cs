@@ -53,6 +53,7 @@ public class GameManager : BaseSingleton<GameManager>
     public void GameStart(EGameMode gameMode)
     {
         GameMode = gameMode;
+        GameRule.SetBoardSize(gameMode);
         OnGameStart?.Invoke();
     }
 
