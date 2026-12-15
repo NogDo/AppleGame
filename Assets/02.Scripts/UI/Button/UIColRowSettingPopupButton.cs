@@ -6,14 +6,14 @@ public class UIColRowSettingPopupButton : MonoBehaviour
 {
     #region private 변수
 
-    [SerializeField] private Button btnStart;
+    [SerializeField] private UIButtonPunch btnStart;
     [SerializeField] private CColRowPopupController colRowController;
 
     #endregion
 
     private void Start()
     {
-        btnStart.onClick.AddListener(OnPressStartButton);
+        btnStart.OnPunchClick += OnPressStartButton;
     }
 
     /// <summary>

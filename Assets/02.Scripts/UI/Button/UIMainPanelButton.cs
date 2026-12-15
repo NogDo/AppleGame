@@ -5,12 +5,12 @@ public class UIMainPanelButton : MonoBehaviour
 {
     #region private 변수
 
-    [SerializeField] private Button btnStart;
+    [SerializeField] private UIButtonPunch btnStart;
 
     #endregion
 
     private void Start()
     {
-        btnStart.onClick.AddListener(() => GameManager.Instance.EnterSelectPanel());
+        btnStart.OnPunchClick += () => GameManager.Instance.EnterSelectPanel();
     }
 }
